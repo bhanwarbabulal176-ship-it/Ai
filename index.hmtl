@@ -1,0 +1,43 @@
+import google.generativeai as genai
+
+# 1. SETUP: Apni Gemini API Key yahan daalein
+API_KEY = "YOUR_GEMINI_API_KEY_HERE"
+genai.configure(api_key=API_KEY)
+
+# 2. MODEL CONFIG: AI ko thoda friendly aur human-like banane ke liye
+generation_config = {
+  "temperature": 0.8, # Thoda creative banane ke liye
+  "top_p": 0.95,
+  "top_k": 40,
+  "max_output_tokens": 1024,
+}
+
+model = genai.GenerativeModel(
+  model_name="gemini-1.5-flash",
+  generation_config=generation_config,
+)
+
+# 3. STORAGE/MEMORY: Yeh list aapki purani baaton ko yaad rakhegi
+chat_session = model.start_chat(history=[])
+
+print("--- Gemini AI Clone Tayyar Hai! ---")
+print("(Type 'exit' to stop the chat)\n")
+
+# 4. CHAT LOOP: Continuous baat karne ke liye
+while True:
+    user_message = input("Aap: ")
+
+    if user_message.lower() in ['exit', 'quit', 'bye', 'chalo bye']:
+        print("AI: Theek hai, phir milenge! Apna khayal rakhna.")
+        break
+
+    try:
+        # AI ko message bhejna aur response lena
+        response = chat_session.send_message(user_message)
+        
+        # AI ka jawab print karna
+        print(f"AI: {response.text}\n")
+        
+    except Exception as e:
+        print(f"Opps! Kuch galti hui: {e}")
+
